@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IELTS Speaking Cards</title>
+  <style>
+    :root {
+      --bg: #f5f7f9;
+      --panel: #ffffff;
+      --ink: #182026;
+      --muted: #5d6875;
+      --line: #d8dee7;
+      --accent: #0f766e;
+      --accent-2: #c2410c;
+      --soft: #e8f3f1;
+      --soft-2: #fff1e8;
+      --shadow: 0 12px 30px rgba(24, 32, 38, 0.08);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      border-right: 1px solid var(--line);
+      background: #fbfcfd;
+      padding: 22px 18px;
+    }
+
+    .brand {
+      display: grid;
+      gap: 4px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .brand p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .nav-title {
+      margin: 20px 0 8px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: grid;
+      gap: 6px;
+    }
+
+    .nav a {
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      color: var(--muted);
+      padding: 8px 10px;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      border-color: #b8d9d4;
+      background: var(--soft);
+      color: #0b4f4a;
+    }
+
+    .content {
+      min-width: 0;
+      padding: 24px;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin: -24px -24px 22px;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(245, 247, 249, 0.94);
+      backdrop-filter: blur(10px);
+    }
+
+    .search {
+      width: min(560px, 100%);
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      color: var(--ink);
+      padding: 0 14px;
+      font: inherit;
+      outline: none;
+    }
+
+    .search:focus {
+      border-color: #6bb5ad;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex: none;
+    }
+
+    button {
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      color: var(--ink);
+      cursor: pointer;
+      font: inherit;
+      padding: 0 13px;
+    }
+
+    button:hover {
+      border-color: #9fb0c0;
+      background: #fdfefe;
+    }
+
+    .hero {
+      display: grid;
+      gap: 8px;
+      max-width: 980px;
+      margin: 0 auto 18px;
+      padding: 22px 24px;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .hero h2 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    #rendered {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    .section {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .section.hidden {
+      display: none;
+    }
+
+    .section h2 {
+      margin: 0;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--line);
+      background: #fdfefe;
+      font-size: 22px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .section h3,
+    .section h4,
+    .section p,
+    .section ul,
+    .section ol,
+    .section table,
+    .section blockquote,
+    .section pre,
+    .section hr {
+      margin-left: 22px;
+      margin-right: 22px;
+    }
+
+    .section h3 {
+      margin-top: 22px;
+      margin-bottom: 8px;
+      color: #0b4f4a;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    .section h4 {
+      margin-top: 20px;
+      margin-bottom: 8px;
+      color: var(--accent-2);
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
+    .section p {
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    .section ul,
+    .section ol {
+      padding-left: 24px;
+    }
+
+    .section li {
+      margin: 4px 0;
+    }
+
+    .section table {
+      width: calc(100% - 44px);
+      border-collapse: collapse;
+      margin-top: 12px;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--line);
+      padding: 9px 10px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: var(--soft);
+      color: #0b4f4a;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: #fafbfc;
+    }
+
+    blockquote {
+      margin-top: 14px;
+      margin-bottom: 14px;
+      border-left: 4px solid var(--accent-2);
+      background: var(--soft-2);
+      padding: 10px 14px;
+      color: #663010;
+    }
+
+    code {
+      border: 1px solid #d9e3ea;
+      border-radius: 5px;
+      background: #f4f7f9;
+      padding: 1px 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+    }
+
+    pre {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #111827;
+      color: #f9fafb;
+      padding: 14px;
+    }
+
+    pre code {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin-top: 20px;
+      margin-bottom: 20px;
+    }
+
+    .empty,
+    .error {
+      max-width: 980px;
+      margin: 0 auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      padding: 22px;
+      color: var(--muted);
+    }
+
+    .error strong {
+      color: var(--ink);
+    }
+
+    @media (max-width: 860px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: relative;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav {
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      }
+
+      .toolbar {
+        position: static;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .actions {
+        width: 100%;
+      }
+
+      button {
+        flex: 1;
+      }
+
+      .content {
+        padding: 16px;
+      }
+
+      .toolbar {
+        margin: -16px -16px 16px;
+        padding: 14px 16px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .sidebar,
+      .toolbar,
+      .hero {
+        display: none;
+      }
+
+      .app {
+        display: block;
+      }
+
+      .content {
+        padding: 0;
+      }
+
+      #rendered {
+        max-width: none;
+        gap: 10px;
+      }
+
+      .section {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>IELTS Speaking Cards</h1>
+        <p>10 张卡覆盖 Part 2 常见题型</p>
+      </div>
+      <div class="nav-title">目录</div>
+      <nav id="nav" class="nav" aria-label="页面目录"></nav>
+    </aside>
+
+    <main class="content">
+      <div class="toolbar">
+        <input id="search" class="search" type="search" placeholder="搜索题型、关键词、表达，比如 ad / city / 环保">
+        <div class="actions">
+          <button id="clearSearch" type="button">清空</button>
+          <button id="printPage" type="button">打印/PDF</button>
+        </div>
+      </div>
+
+      <section class="hero">
+        <h2>考场先选卡，再自由组合</h2>
+        <p>打开题目后先看核心词，选一张卡，准备 6 个关键词，然后用英文短句块说满 1-2 分钟。</p>
+      </section>
+
+      <div id="rendered" aria-live="polite"></div>
+      <div id="empty" class="empty" hidden>没有找到匹配内容。换一个关键词，或者清空搜索。</div>
+    </main>
+  </div>
+
+  <script>
+    const markdownFile = "ielts-speaking-speaking-cards.md";
+    const rendered = document.getElementById("rendered");
+    const nav = document.getElementById("nav");
+    const search = document.getElementById("search");
+    const empty = document.getElementById("empty");
+
+    function escapeHtml(value) {
+      return value
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function inlineFormat(value) {
+      let html = escapeHtml(value);
+      html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+      return html;
+    }
+
+    function slugify(text, index) {
+      return text
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9\u4e00-\u9fa5]+/g, "-")
+        .replace(/^-|-$/g, "") || `section-${index}`;
+    }
+
+    function isTableDivider(line) {
+      return /^\|\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?$/.test(line.trim());
+    }
+
+    function renderTable(lines) {
+      const rows = lines
+        .filter((line) => !isTableDivider(line))
+        .map((line) => line.trim().replace(/^\||\|$/g, "").split("|").map((cell) => inlineFormat(cell.trim())));
+
+      if (!rows.length) return "";
+      const head = rows[0].map((cell) => `<th>${cell}</th>`).join("");
+      const body = rows.slice(1)
+        .map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`)
+        .join("");
+
+      return `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+    }
+
+    function renderMarkdown(markdown) {
+      const lines = markdown.replace(/\r\n/g, "\n").split("\n");
+      const html = [];
+      let paragraph = [];
+      let listType = null;
+      let inCode = false;
+      let codeLines = [];
+      let sectionOpen = false;
+      let sectionIndex = 0;
+
+      function closeParagraph() {
+        if (paragraph.length) {
+          html.push(`<p>${paragraph.map(inlineFormat).join(" ")}</p>`);
+          paragraph = [];
+        }
+      }
+
+      function closeList() {
+        if (listType) {
+          html.push(`</${listType}>`);
+          listType = null;
+        }
+      }
+
+      function closeSection() {
+        closeParagraph();
+        closeList();
+        if (sectionOpen) {
+          html.push("</section>");
+          sectionOpen = false;
+        }
+      }
+
+      for (let i = 0; i < lines.length; i += 1) {
+        const line = lines[i];
+        const trimmed = line.trim();
+
+        if (trimmed.startsWith("```")) {
+          closeParagraph();
+          closeList();
+          if (!inCode) {
+            inCode = true;
+            codeLines = [];
+          } else {
+            html.push(`<pre><code>${escapeHtml(codeLines.join("\n"))}</code></pre>`);
+            inCode = false;
+          }
+          continue;
+        }
+
+        if (inCode) {
+          codeLines.push(line);
+          continue;
+        }
+
+        if (!trimmed) {
+          closeParagraph();
+          closeList();
+          continue;
+        }
+
+        if (/^\|.+\|$/.test(trimmed)) {
+          closeParagraph();
+          closeList();
+          const tableLines = [trimmed];
+          while (i + 1 < lines.length && /^\|.+\|$/.test(lines[i + 1].trim())) {
+            i += 1;
+            tableLines.push(lines[i].trim());
+          }
+          html.push(renderTable(tableLines));
+          continue;
+        }
+
+        if (trimmed === "---") {
+          closeParagraph();
+          closeList();
+          html.push("<hr>");
+          continue;
+        }
+
+        const heading = trimmed.match(/^(#{1,4})\s+(.+)$/);
+        if (heading) {
+          closeParagraph();
+          closeList();
+          const level = heading[1].length;
+          const text = heading[2];
+
+          if (level === 1) {
+            html.push(`<div class="section"><h2>${inlineFormat(text)}</h2>`);
+            sectionOpen = true;
+          } else if (level === 2) {
+            closeSection();
+            sectionIndex += 1;
+            const id = slugify(text, sectionIndex);
+            html.push(`<section id="${id}" class="section"><h2>${inlineFormat(text)}</h2>`);
+            sectionOpen = true;
+          } else {
+            html.push(`<h${level}>${inlineFormat(text)}</h${level}>`);
+          }
+          continue;
+        }
+
+        const unordered = trimmed.match(/^[-*]\s+(.+)$/);
+        if (unordered) {
+          closeParagraph();
+          if (listType !== "ul") {
+            closeList();
+            html.push("<ul>");
+            listType = "ul";
+          }
+          html.push(`<li>${inlineFormat(unordered[1])}</li>`);
+          continue;
+        }
+
+        const ordered = trimmed.match(/^\d+\.\s+(.+)$/);
+        if (ordered) {
+          closeParagraph();
+          if (listType !== "ol") {
+            closeList();
+            html.push("<ol>");
+            listType = "ol";
+          }
+          html.push(`<li>${inlineFormat(ordered[1])}</li>`);
+          continue;
+        }
+
+        const quote = trimmed.match(/^>\s+(.+)$/);
+        if (quote) {
+          closeParagraph();
+          closeList();
+          html.push(`<blockquote>${inlineFormat(quote[1])}</blockquote>`);
+          continue;
+        }
+
+        paragraph.push(trimmed);
+      }
+
+      closeSection();
+      return html.join("\n");
+    }
+
+    function buildNav() {
+      nav.innerHTML = "";
+      const headings = [...rendered.querySelectorAll(".section > h2")];
+      headings.forEach((heading) => {
+        const section = heading.parentElement;
+        if (!section.id) section.id = slugify(heading.textContent, headings.indexOf(heading) + 1);
+        const link = document.createElement("a");
+        link.href = `#${section.id}`;
+        link.textContent = heading.textContent;
+        nav.appendChild(link);
+      });
+    }
+
+    function filterSections(query) {
+      const q = query.trim().toLowerCase();
+      let visible = 0;
+      rendered.querySelectorAll(".section").forEach((section) => {
+        const match = !q || section.textContent.toLowerCase().includes(q);
+        section.classList.toggle("hidden", !match);
+        if (match) visible += 1;
+      });
+      empty.hidden = visible !== 0;
+    }
+
+    function observeSections() {
+      const links = [...nav.querySelectorAll("a")];
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          links.forEach((link) => link.classList.toggle("active", link.hash === `#${entry.target.id}`));
+        });
+      }, { rootMargin: "-20% 0px -70% 0px", threshold: 0 });
+
+      rendered.querySelectorAll(".section[id]").forEach((section) => observer.observe(section));
+    }
+
+    async function load() {
+      try {
+        const response = await fetch(markdownFile, { cache: "no-store" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const markdown = await response.text();
+        rendered.innerHTML = renderMarkdown(markdown);
+        buildNav();
+        observeSections();
+      } catch (error) {
+        rendered.innerHTML = `
+          <div class="error">
+            <strong>没有成功读取 Markdown。</strong>
+            <p>请从项目目录启动本地服务器后再打开这个页面：</p>
+            <p><code>python3 -m http.server 8765</code></p>
+            <p>然后访问 <code>http://localhost:8765/ielts-speaking-cards-view.html</code></p>
+          </div>
+        `;
+      }
+    }
+
+    search.addEventListener("input", (event) => filterSections(event.target.value));
+    document.getElementById("clearSearch").addEventListener("click", () => {
+      search.value = "";
+      filterSections("");
+      search.focus();
+    });
+    document.getElementById("printPage").addEventListener("click", () => window.print());
+
+    load();
+  </script>
+</body>
+</html>
